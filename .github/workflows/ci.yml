@@ -70,5 +70,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The one build that sends usage counts (build.mjs).
       - run: npm run build
+        env:
+          TALLY_ENDPOINT: https://tally.croft.ing/v1/report
+      # For pages GitHub has already handed out (build/previous.mjs).
+      - run: node tools/keep-previous.mjs
       - run: bash node_modules/croft-pwa/scripts/pages-deploy.sh root dist "deploy ${{ github.sha }} to Pages"

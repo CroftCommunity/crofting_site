@@ -13,8 +13,9 @@
     "typecheck": "tsc --noEmit",
     "unit": "node --test 'tests/unit/*.test.mjs'",
     "build": "node build.mjs",
+    "build:sending": "TALLY_ENDPOINT=https://tally.croft.ing/v1/report node build.mjs dist-sending",
     "e2e": "playwright test",
-    "test": "npm run check && npm run lint && npm run typecheck && npm run unit && npm run build && npm run e2e",
+    "test": "npm run check && npm run lint && npm run typecheck && npm run unit && npm run build && npm run build:sending && npm run e2e",
     "usage:list": "node tools/usage-list.mjs",
     "serve": "node node_modules/croft-pwa/tools/serve.mjs dist 4273"
   },

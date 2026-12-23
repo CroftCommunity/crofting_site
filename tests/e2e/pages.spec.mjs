@@ -5,7 +5,7 @@ import { ADDRESSES } from './site.mjs';
 // Every page, as built. Standards: croft-pwa docs/ACCESSIBILITY.md and docs/MOBILE-FIRST.md.
 
 test.beforeEach(async ({ page }) => {
-  // The pages need nothing from elsewhere, so nothing from elsewhere may change what is checked.
+  // This build asks nothing of any other site, so nothing from elsewhere may change what is checked.
   await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
 });
 
@@ -78,7 +78,7 @@ for (const address of ADDRESSES) {
       await page.goto(address);
       const overlaps = await page.evaluate(() => {
         // One box per line: a link that wraps does not cover the words beside it.
-        const boxes = [...document.querySelectorAll('a')].flatMap((a) => [...a.getClientRects()].map((box) => ({ a, box })));
+        const boxes = [...document.querySelectorAll('a, button')].flatMap((a) => [...a.getClientRects()].map((box) => ({ a, box })));
         return boxes.flatMap((one, i) =>
           boxes.slice(i + 1).filter((two) => two.a !== one.a).flatMap((two) => {
             const x = Math.min(one.box.right, two.box.right) - Math.max(one.box.left, two.box.left);
@@ -92,7 +92,7 @@ for (const address of ADDRESSES) {
 
     test('can be walked with the Tab key, and shows where you are', async ({ page }) => {
       await page.goto(address);
-      const links = await page.locator('a').evaluateAll((all) => all.map((a) => a.textContent?.trim()));
+      const links = await page.locator('a, button').evaluateAll((all) => all.map((a) => a.textContent?.trim()));
       const walked = [];
       while (walked.length < links.length) {
         await page.keyboard.press('Tab');

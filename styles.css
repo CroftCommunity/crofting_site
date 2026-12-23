@@ -1,4 +1,4 @@
-/* croft.ing — plain HTML + one CSS file. No JS, no external requests.
+/* croft.ing — plain HTML + one CSS file. Nothing is loaded from another site.
    Published under a name that carries its fingerprint (build.mjs), so a page never gets an old copy.
    Type and palette sources of record: the discovery repo's
    beta/socialization/visual-identity-and-the-progressive-depth-website.md */
@@ -46,6 +46,8 @@
   --granite-text: #5B6163;  /* 4.86:1 */
   --ruddy-text:   #97492A;  /* 4.91:1 */
   --ruddy-press:  #833E22;  /* 6.05:1, the button under a finger or pointer */
+
+  --border: var(--granite); /* the Usage data panel's lines */
 
   --serif: "Lora", Georgia, "Times New Roman", serif;
   --sans:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -140,6 +142,14 @@ a:focus { color: #2c4a33; } /* deepened moss */
 }
 .button:hover,
 .button:focus { color: var(--canvas); background: var(--ruddy-press); }
+/* On Usage data, where one button stands out and the others do not. */
+.button--plain {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--granite-text);
+}
+.button--plain:hover,
+.button--plain:focus { color: var(--canvas); background: var(--schist); }
 
 /* ---- Header ---- */
 .site-header {
@@ -330,6 +340,12 @@ main { padding-block: 1.5rem 4rem; }
 .pillar .more a { padding-block: 0.85rem; }
 .bedrock-links a,
 .link-list a { padding-block: 0.75rem; }
+
+/* ---- Usage data: the shared panel, whose own layout comes first in the published file ---- */
+#usage-data > p { margin: 1.2rem 0 2.5rem; }
+.tally-section { margin-bottom: 2.5rem; }
+.tally-report { padding: 1rem; border: 1px solid var(--border); }
+.tally-mono, .tally-report { font-size: 0.9rem; line-height: 1.5; }
 
 /* ---- Reduced motion: drop the only transition we use ---- */
 @media (prefers-reduced-motion: reduce) {

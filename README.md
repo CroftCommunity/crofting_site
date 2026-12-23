@@ -5,16 +5,30 @@ space on the modern web. A plot of your own, built to last. No profit motive.
 
 ## Plain pages
 
-The site is plain HTML and one CSS file, readable in full as they are. There is:
-
-- no framework, and no JavaScript on any page;
-- no external requests: fonts are self-hosted, there are no CDN links, no
-  analytics, no external images, and no tracking of any kind.
+The site is plain HTML and one CSS file, readable in full as they are, with scripts on or off.
+There is no framework, and nothing is loaded from another site: fonts are self-hosted, and there
+are no CDN links and no external images.
 
 A small build (`build.mjs`) copies the pages to `dist/` and adds what a browser needs to hold
 them to that: a content security policy, which refuses anything the pages do not use, and a
-fingerprint on the stylesheet. It also makes every link work from a preview's address. The
-packages in `package.json` build and check the site; none of them reaches a reader.
+fingerprint on the stylesheet. It also makes every link work from a preview's address, and adds
+the one script there is, which counts how the site is used.
+
+## Usage counts
+
+The published site counts which of its pages are opened, which way people go from the home page,
+when someone goes on to arecipe or Bluebird, and roughly how long pages take to appear. Once a day
+it also counts a part of the world, and the kind of browser, system and device. A count is a name
+and a number. No cookie, no identity, no address and no time of day is in a report.
+
+- **What is counted** is declared in `counting/registry.mjs`, 74 names, and published as
+  `tally-registry.json`. The library and the contract are croft-pwa's (`docs/TALLY-CONTRACT.md`).
+- **Readers see all of it** on [Usage data](https://croft.ing/usage/), linked from every page:
+  each count, exactly what the next report carries, and the button that turns sharing off.
+- **Only the published site sends**, to `tally.croft.ing`. Previews and local builds send nothing.
+- **A new page needs a counter**, and the receiver has to know its name first, or the count is
+  dropped without an error. Order: `counting/registry.mjs`; the receiver's copy in croft-stack
+  (`tally/deploy/registries/croft-ing.json`), converged; then `npm run usage:list` and the merge here.
 
 Outbound links are limited to the allowlist in `checks/check_site.py`, and every
 one is a link the reader can click: `croft.ing`, `arecipe.app`,
@@ -77,10 +91,13 @@ not de-duplicated. If you edit one, edit the other to match.
 | `skylite/index.html` | Guide page for Bluebird, formerly Skylite (served at `croft.ing/skylite`; the path predates the rename). |
 | `terms/index.html` | The terms index (served at `croft.ing/terms`). |
 | `terms/ens/index.html` | Terms page: ENS (served at `croft.ing/terms/ens`). |
+| `usage/index.html` | Usage data (served at `croft.ing/usage`). |
 | `styles.css` | The single stylesheet. |
 | `checks/check_site.py` | Standing regression net — see below. |
 | `site.json` | What is published: the pages, the stylesheet, the other files. |
 | `build.mjs`, `build/` | The build. |
+| `counting/` | What is counted, and the script that counts it. |
+| `tally-registry.json` | The published list of what is counted. |
 | `assets/fonts/` | Self-hosted Lora and Inter (woff2) plus their OFL licenses. |
 | `assets/favicon.svg` | The drystone-cairn favicon. |
 | `CNAME` | The custom domain (`croft.ing`) for GitHub Pages. |
@@ -102,13 +119,15 @@ npm test      # the gate, and what CI runs
 
 `npm test` runs, in order: `checks/check_site.py`, lint, type checks, the unit tests, the build,
 and a real browser over every built page: accessibility, 320, 360 and 390 px screens, link sizes,
-the keyboard, the content policy, and the same pages from a preview's address. `python3 checks/check_site.py` also runs on its own (Python 3 standard library only). It
-verifies the source pages: no `<script>` on any page, `CNAME` is exactly `croft.ing`, every page
+the keyboard, the content policy, the same pages from a preview's address, what is counted, and
+the build that sends, read at `https://croft.ing` from disk with a stand-in for the receiver. `python3 checks/check_site.py` also runs on its own (Python 3 standard library only). It
+verifies the source pages: no `<script>` in any of them (the build adds the only one), `CNAME` is exactly `croft.ing`, every page
 is listed in `site.json`, every internal link and asset leads to something that is published,
 external URLs stay on a small allowlist, and the pillar pages' tier labels and
 Signpost/Surface text stay in sync with the landing page.
 
-**To add a page or a file,** add it to `site.json` too: only what is listed there is built.
+**To add a page or a file,** add it to `site.json` too: only what is listed there is built. A page
+also needs a counter (§ Usage counts).
 
 ## Palette and type — source of record
 

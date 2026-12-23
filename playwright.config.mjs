@@ -16,6 +16,8 @@ export default defineConfig({
   use: { ...devices['Desktop Chrome'], trace: 'on-first-retry' },
   projects: [
     { name: 'site', testMatch: /pages\.spec\.mjs/, use: { baseURL: `http://localhost:${ROOT_PORT}/` } },
+    { name: 'counting', testMatch: /counting\.spec\.mjs/, use: { baseURL: `http://localhost:${ROOT_PORT}/` } },
+    { name: 'sending', testMatch: /sending\.spec\.mjs/ }, // answers for croft.ing itself
     { name: 'preview', testMatch: /preview\.spec\.mjs/, use: { baseURL: `http://localhost:${PREVIEW_PORT}${PREVIEW}/` } },
   ],
   // Never an already running server: it could be serving another build.
