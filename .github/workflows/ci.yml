@@ -1,6 +1,8 @@
-# The gate: `npm test`, the same command as on a laptop. Shape and reasons: croft-pwa docs/CI.md.
-# Publishing from here arrives with phase 4 of plans/2026-12-23-plan-site-build.md; until the
-# Pages source is switched (phase 5), GitHub Pages serves `main` as it is.
+# The gate on every pull request and every change to main, then the publish, on main only and only
+# if the gate passed. Shape and reasons: croft-pwa docs/CI.md.
+#
+# The publish goes to the gh-pages branch. Until the Pages source is switched to it (phase 5 of
+# plans/2026-12-23-plan-site-build.md), croft.ing is still served from main as it is.
 name: ci
 
 on:
@@ -17,7 +19,7 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
@@ -25,4 +27,49 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # Retried in short attempts, stopping the apt-get a stalled one leaves behind (CI.md § 7).
+      - name: Install the browser
+        run: |
+          for attempt in 1 2 3 4; do
+            if timeout 150 npx playwright install --with-deps chromium; then exit 0; fi
+            echo "::warning::browser install attempt $attempt failed or stalled; retrying"
+            sudo pkill -x apt-get || true
+            sleep 10
+            sudo dpkg --configure -a
+          done
+          echo "::error::browser install failed four times"
+          exit 1
       - run: npm test
+      # A browser failure is close to unreadable without its trace.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  deploy:
+    needs: gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the built site to the gh-pages branch
+    # Shared with preview.yml: one writer at a time, none dropped while waiting.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: bash node_modules/croft-pwa/scripts/pages-deploy.sh root dist "deploy ${{ github.sha }} to Pages"
