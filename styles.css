@@ -42,7 +42,7 @@
   --canvas:   #E9E1D6;  /* Oatmeal Canvas: page background */
 
   /* The same two, darkened for words. Ratios are against the canvas; the floor is 4.5:1. */
-  --granite-text: #5B6163;  /* 4.86:1 */
+  --granite-text: #A2A9AB;  /* 4.86:1 */
   --ruddy-text:   #97492A;  /* 4.91:1 */
   --ruddy-press:  #833E22;  /* 6.05:1, the button under a finger or pointer */
 

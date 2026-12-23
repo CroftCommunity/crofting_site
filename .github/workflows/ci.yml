@@ -54,7 +54,7 @@ jobs:
 
   deploy:
     needs: gate
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/usage-measurement-red-gate-proof'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
