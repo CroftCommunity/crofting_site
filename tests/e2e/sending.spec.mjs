@@ -91,6 +91,12 @@ test('turned off, nothing is sent: not at once, not on the next page, not by the
   expect(sent[0]?.body.counts['page_plot']).toBeUndefined(); // counted while off: never sent
 });
 
+test('the Usage data page, opened first, shows its own report as sent', async ({ page }) => {
+  await page.goto(`${SITE}/usage/`);
+  await expect(page.locator('[data-tally^="count:"][data-tally$=":page_usage"]')).toContainText('sent 1');
+  await expect(page.locator('[data-tally="last-attempt"]')).toContainText('sent');
+});
+
 test('the button on the page stops what comes after it', async ({ page }) => {
   await page.goto(`${SITE}/usage/`);
   await expect.poll(() => sent.length).toBe(1);
@@ -114,6 +120,24 @@ test('a preview beside the site sends nothing, and is not taken for part of it',
   const names = await page.evaluate(() => Object.keys(localStorage));
   expect(names).toContain('tally:croft-ing:no-receiver:counts');
   expect(names).toContain('tally:croft-ing:counts');
+});
+
+test('going from home to a preview and back into the site is not a move from home', async ({ page }) => {
+  await page.goto(`${SITE}/`);
+  await page.goto(`${SITE}${PREVIEW}/plot.html`, { referer: `${SITE}/` });
+  await page.goto(`${SITE}/library.html`, { referer: `${SITE}${PREVIEW}/plot.html` });
+  await page.goto(`${SITE}/usage/`);
+  await expect(page.locator('[data-tally^="count:"][data-tally$=":page_library"]')).toBeVisible();
+  await expect(page.locator('[data-tally^="count:"][data-tally*=":nav_"]')).toHaveCount(0);
+});
+
+test('the page before is remembered for this tab only', async ({ page, context }) => {
+  await page.goto(`${SITE}/`);
+  const other = await context.newPage();
+  await other.goto(`${SITE}/plot.html`, { referer: `${SITE}/` });
+  await other.goto(`${SITE}/usage/`);
+  await expect(other.locator('[data-tally^="count:"][data-tally$=":page_plot"]')).toBeVisible();
+  await expect(other.locator('[data-tally^="count:"][data-tally*=":nav_"]')).toHaveCount(0);
 });
 
 test('a page whose script is missing reads as before', async ({ page, context }) => {

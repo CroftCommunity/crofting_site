@@ -43,11 +43,11 @@ const start = () => {
   // Moves are judged from the site's root, the library's default. A preview is another build.
   watchPage(tally, /** @type {import('croft-pwa/tally').PageName<typeof REGISTRY>} */ (counter), window, { except: [`${location.origin}/pr-preview/`] });
   for (const type of /** @type {const} */ (['click', 'auxclick'])) {
-    // Capturing, so that it is stored before the page is left.
+    // Stored at once, so leaving the page does not lose it.
     document.addEventListener(type, (event) => {
       const followed = counterForClick(event);
       if (followed !== null) tally.record(followed);
-    }, { capture: true });
+    });
   }
   commonTimings(tally, window);
   return { tally, sharing, destination, firstReport: tally.start(document) };

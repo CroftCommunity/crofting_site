@@ -83,6 +83,12 @@ test('the Usage data page shows it all, and remembers that sharing was turned of
   await expect(page.locator('[data-tally="sharing-state"]')).toContainText('Sharing is off because you turned it off.');
 });
 
+test('how long pages took is counted, in ranges', async ({ page }) => {
+  await page.goto('./');
+  await page.goto('./usage/');
+  for (const name of ['time_load__', 'time_fcp__']) await expect(page.locator(`[data-tally*=":${name}"]`).first()).toBeVisible();
+});
+
 test('a page works, and says nothing went wrong, when the browser blocks storage', async ({ page }) => {
   /** @type {string[]} */
   const errors = [];
