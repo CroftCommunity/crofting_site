@@ -3,20 +3,23 @@
 The source for **croft.ing** — the landing page for Croft, a quiet, personal
 space on the modern web. A plot of your own, built to last. No profit motive.
 
-## No dependencies, by design
+## Plain pages
 
-This site is plain HTML and one CSS file. There is:
+The site is plain HTML and one CSS file, readable in full as they are. There is:
 
-- no framework, no `package.json`, no build step;
-- no JavaScript on any page;
-- no external requests — fonts are self-hosted, there are no CDN links, no
+- no framework, and no JavaScript on any page;
+- no external requests: fonts are self-hosted, there are no CDN links, no
   analytics, no external images, and no tracking of any kind.
+
+A small build (`build.mjs`) copies the pages to `dist/` and adds what a browser needs to hold
+them to that: a content security policy, which refuses anything the pages do not use, and a
+fingerprint on the stylesheet. It also makes every link work from a preview's address. The
+packages in `package.json` build and check the site; none of them reaches a reader.
 
 Outbound links are limited to the allowlist in `checks/check_site.py`, and every
 one is a link the reader can click: `croft.ing`, `arecipe.app`,
 `arecipe.croft.ing`, `bluebird.croft.ing`, `recipe.exchange`, `pluralistic.net`,
-and `github.com/CroftCommunity/*`. Nothing is loaded from a third party. The pages render correctly both from `file://` and from a static
-server.
+and `github.com/CroftCommunity/*`. Nothing is loaded from a third party.
 
 ## Preview
 
@@ -59,6 +62,8 @@ not de-duplicated. If you edit one, edit the other to match.
 | `terms/ens/index.html` | Terms page: ENS (served at `croft.ing/terms/ens`). |
 | `styles.css` | The single stylesheet. |
 | `checks/check_site.py` | Standing regression net — see below. |
+| `site.json` | What is published: the pages, the stylesheet, the other files. |
+| `build.mjs`, `build/` | The build. |
 | `assets/fonts/` | Self-hosted Lora and Inter (woff2) plus their OFL licenses. |
 | `assets/favicon.svg` | The drystone-cairn favicon. |
 | `CNAME` | The custom domain (`croft.ing`) for GitHub Pages. |
@@ -73,12 +78,19 @@ assets by absolute root paths (`/styles.css`, `/assets/favicon.svg`).
 
 ## Checks
 
-`python3 checks/check_site.py` is the standing regression net (Python 3 stdlib
-only, no dependencies). It verifies the whole site: no `<script>` on any page,
-`CNAME` is exactly `croft.ing`, every internal href/asset reference resolves to a
-real file, external URLs stay on a small allowlist, and the pillar pages' tier
-labels and Signpost/Surface text stay in sync with the landing page. It exits
-nonzero on any failure.
+```
+npm ci        # Node 22; refuses another version
+npm test      # the gate, and what CI runs
+```
+
+`npm test` runs, in order: `checks/check_site.py`, lint, type checks, the unit tests, and the
+build. `python3 checks/check_site.py` also runs on its own (Python 3 standard library only). It
+verifies the source pages: no `<script>` on any page, `CNAME` is exactly `croft.ing`, every page
+is listed in `site.json`, every internal link and asset leads to something that is published,
+external URLs stay on a small allowlist, and the pillar pages' tier labels and
+Signpost/Surface text stay in sync with the landing page.
+
+**To add a page or a file,** add it to `site.json` too: only what is listed there is built.
 
 ## Palette and type — source of record
 

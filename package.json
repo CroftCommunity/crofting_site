@@ -1,0 +1,26 @@
+{
+  "name": "crofting-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "croft.ing: plain pages, a small build, and one gate command.",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "check": "python3 checks/check_site.py",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "unit": "node --test 'tests/unit/*.test.mjs'",
+    "build": "node build.mjs",
+    "test": "npm run check && npm run lint && npm run typecheck && npm run unit && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "croft-pwa": "github:CroftCommunity/croft-pwa#1edb8e8",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript": "^6.0.3"
+  }
+}

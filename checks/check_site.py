@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """croft.ing site checks — standing regression net.
 
-Python 3 standard library only. No third-party dependencies, matching the
-site's own no-dependency stance. Run from anywhere:
+Python 3 standard library only. Runs first in the site's gate, `npm test`, and
+on its own from anywhere:
 
     python3 checks/check_site.py
+
+It checks the source pages. What is published is listed in site.json, and the
+build (build.mjs) publishes exactly that list.
 
 Exits nonzero if any check fails, printing every failure. This is the
 regression net RUN-01 lacked: it covers the whole site (index, pillar pages,
@@ -13,6 +16,7 @@ assertions are written before the pages exist, so they fail first (RED) and
 pass once the pages are built (GREEN).
 """
 
+import json
 import os
 import re
 import sys
@@ -42,11 +46,15 @@ def read(path):
         return fh.read()
 
 
+# Written by tools, not by us: installed packages, the build, browser reports.
+NOT_SOURCE = {".git", "node_modules", "dist", "playwright-report", "test-results"}
+
+
 def html_files():
     found = []
-    for dirpath, _dirs, files in os.walk(ROOT):
-        if os.path.join(ROOT, ".git") in dirpath:
-            continue
+    for dirpath, dirs, files in os.walk(ROOT):
+        if dirpath == ROOT:
+            dirs[:] = [d for d in dirs if d not in NOT_SOURCE]
         for name in files:
             if name.endswith(".html"):
                 found.append(os.path.join(dirpath, name))
@@ -55,6 +63,13 @@ def html_files():
 
 def relpath(path):
     return os.path.relpath(path, ROOT)
+
+
+def published():
+    """(pages, everything) that site.json says is published."""
+    site = json.loads(read(os.path.join(ROOT, "site.json")))
+    return set(site["pages"]), set(
+        site["pages"] + site["files"] + [site["stylesheet"]])
 
 
 # ---- Small HTML helpers -----------------------------------------------------
@@ -111,6 +126,20 @@ def check_no_scripts(files):
         re.search(r"<script\b", read(p), re.IGNORECASE) for p in files))
 
 
+def check_published_list(files):
+    pages, everything = published()
+    unlisted = sorted(set(relpath(p) for p in files) - pages)
+    for name in unlisted:
+        fail("page not listed in site.json: %s" % name)
+    missing = sorted(n for n in everything
+                     if not os.path.isfile(os.path.join(ROOT, n)))
+    for name in missing:
+        fail("listed in site.json but missing: %s" % name)
+    check("site.json lists every page, and nothing that is missing",
+          not unlisted and not missing)
+    return not missing
+
+
 def check_cname():
     path = os.path.join(ROOT, "CNAME")
     check("CNAME exists", os.path.exists(path))
@@ -136,6 +165,7 @@ def resolve_ref(ref, from_file):
 
 def check_internal_refs(files):
     ok = True
+    _pages, everything = published()
     # href/src in HTML.
     for path in files:
         html = read(path)
@@ -144,7 +174,7 @@ def check_internal_refs(files):
                 target = resolve_ref(m.group(1), path)
                 if target is None:
                     continue
-                if not os.path.exists(target):
+                if relpath(target) not in everything:
                     ok = False
                     fail("broken internal reference %r in %s -> %s"
                          % (m.group(1), relpath(path), relpath(target)))
@@ -157,11 +187,11 @@ def check_internal_refs(files):
             if val.startswith("data:"):
                 continue
             target = resolve_ref(val, css_path)
-            if target and not os.path.exists(target):
+            if target and relpath(target) not in everything:
                 ok = False
                 fail("broken CSS url() reference %r -> %s"
                      % (val, relpath(target)))
-    check("every internal href/asset reference resolves to a file", ok)
+    check("every internal href/asset reference resolves to a published file", ok)
 
 
 ALLOWED_HOSTS = {
@@ -304,11 +334,13 @@ def main():
     files = html_files()
     check_no_scripts(files)
     check_cname()
-    check_internal_refs(files)
-    check_external_allowlist(files)
-    check_pillar_tiers_and_sync()
-    check_new_pages()
-    check_terms_pages()
+    # The checks below read the listed files, so a missing one ends the run here.
+    if check_published_list(files):
+        check_internal_refs(files)
+        check_external_allowlist(files)
+        check_pillar_tiers_and_sync()
+        check_new_pages()
+        check_terms_pages()
 
     print("checks run: %d" % CHECKS_RUN)
     if FAILURES:
