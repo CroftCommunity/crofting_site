@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "index.html",
+    "plot.html",
+    "wall.html",
+    "valley.html",
+    "library.html",
+    "arecipe/index.html",
+    "skylite/index.html",
+    "terms/index.html",
+    "terms/ens/index.html"
+  ],
+  "stylesheet": "styles.css",
+  "files": [
+    "CNAME",
+    "LICENSE",
+    "assets/favicon.svg",
+    "assets/fonts/OFL-Inter.txt",
+    "assets/fonts/OFL-Lora.txt",
+    "assets/fonts/inter-latin-400-normal.woff2",
+    "assets/fonts/inter-latin-600-normal.woff2",
+    "assets/fonts/lora-latin-500-normal.woff2",
+    "assets/fonts/lora-latin-600-normal.woff2"
+  ]
+}

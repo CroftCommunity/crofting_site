@@ -1,0 +1,28 @@
+# The gate: `npm test`, the same command as on a laptop. Shape and reasons: croft-pwa docs/CI.md.
+# Publishing from here arrives with phase 4 of plans/2026-12-23-plan-site-build.md; until the
+# Pages source is switched (phase 5), GitHub Pages serves `main` as it is.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # GitHub throttles webhook deliveries during an incident; a manual run is exempt (CI.md § 8).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test

@@ -78,8 +78,9 @@ img-src 'self' data:; font-src 'self'; style-src 'self'
 ```
 
 Scripts are refused outright; counting will open exactly what it needs. `data:` is for the
-drystone divider in the stylesheet. `upgrade-insecure-requests` is left out on purpose: croft.ing
-has no working HTTPS yet, and that line would break every page.
+drystone divider in the stylesheet. `upgrade-insecure-requests` is left out: every address on
+the pages is the site's own or `https://`, so there is nothing to upgrade, and it would break the
+local test server's plain HTTP.
 
 **The stylesheet's file name carries its fingerprint** (`styles.<hash>.css`). croft-pwa puts the
 version after a question mark (`styles.css?v=…`), and GitHub's cache ignores that part: asked for
@@ -128,10 +129,10 @@ Read or measured at `b4db332`, 2026-12-23.
 ## Phases
 
 ### Phase 0: Before building
-- [ ] **P1: croft-pwa's package includes `scripts/pages-deploy.sh` and `tools/serve.mjs`.** Its own
+- [x] **P1: croft-pwa's package includes `scripts/pages-deploy.sh` and `tools/serve.mjs`.** Its own
   pull request in croft-pwa, with a test that the packed file list is exactly what is meant.
   Consumers that pin older commits are unaffected.
-- [ ] **P2: croft-pwa's publish jobs wait their turn instead of being cancelled** (`queue: max`, V13).
+- [x] **P2: croft-pwa's publish jobs wait their turn instead of being cancelled** (`queue: max`, V13).
 - [ ] **D1: Does the pinned package install in this repo's CI**, and does `security / deps` stay
   green? Probe: phase 1's pull request, which brings the first workflow that runs `npm ci`. If it
   does not: stop, fix it in croft-pwa.
@@ -180,7 +181,7 @@ merge**, because Pages still serves `main`.
 **Workflows:** croft-pwa's shapes and `docs/CI.md` rules 1 to 9. The gate runs on pull requests and on
 `main`; publishing needs the gate and `main`. One difference: the preview job installs packages
 before it removes a preview too, because the publish script lives in the package. Previews are
-linked as `http://croft.ing/pr-preview/pr-N/` until HTTPS works, and the links open only after phase 5.
+linked as `https://croft.ing/pr-preview/pr-N/`, and the links open only after phase 5.
 **Done when:**
 - a draft pull request that makes text too faint fails its checks;
 - a failing gate stops a publish. A pull request cannot show this, since it never publishes. So on
@@ -205,10 +206,7 @@ linked as `http://croft.ing/pr-preview/pr-N/` until HTTPS works, and the links o
 
 **If it goes wrong:** point Pages back at `main`. The source pages are still a complete site.
 
-**The HTTPS repair is separate**, before or after but not during. It removes and re-adds the domain;
-croft.ing may not answer in between, and nothing is merged in that gap, because a publish writes
-`CNAME` again. GitHub commits `CNAME` to whichever branch Pages serves (V10), today `main`. Afterwards
-`CNAME` on that branch and on `main` must both say `croft.ing`.
+**The HTTPS repair is done** (D-1). The switch must keep the domain and Enforce HTTPS as they are.
 
 ### Phase 6: Say so
 README's preview, check and publishing instructions, this repo's `CLAUDE.md`, the header comment in `styles.css`. Discovery's visual-identity document gains the
@@ -253,4 +251,10 @@ found the approach sound; twenty findings, several of them the same.
 
 ## Discoveries
 
-_None yet._
+- **2026-12-23, the HTTPS repair ran before the build** (D-1). The stray DNS record was removed, the
+  domain removed and re-added, and the certificate issued within a minute. GitHub wrote `Delete CNAME`
+  and `Create CNAME` to `main`, as V10 says; removal commits too. The site answered throughout as far
+  as it was checked. `http://` addresses now redirect to `https://`.
+- **2026-12-23, `node --test` instead of vitest** (D-2). Two small build files do not need another test
+  runner. Counting, which brings TypeScript, may.
+- **2026-12-23, `check_site.py` crashed on a missing page** instead of naming it (D-3). Fixed in phase 1.
