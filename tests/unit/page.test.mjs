@@ -56,6 +56,7 @@ describe('a page the build cannot make safe stops it, and is named', () => {
     ['another stylesheet', source('', '<link rel="stylesheet" href="/other.css">'), /exactly one stylesheet/],
     ['no character set', source('').replace('<meta charset="utf-8">', ''), /<meta charset="utf-8">/],
     ['its own policy', source('', '<link rel="stylesheet" href="/styles.css"><meta http-equiv="content-security-policy" content="x">'), /own policy/],
+    ['its own policy, in the usual capitals', source('', '<link rel="stylesheet" href="/styles.css"><meta http-equiv="Content-Security-Policy" content="x">'), /own policy/],
     ['a style element', source('<style>p{}</style>'), /inline style/],
     ['a style attribute', source('<p class="a" style="color:red">x</p>'), /inline style/],
     ['a script', source('<script src="x.js"></script>'), /script/],
@@ -74,6 +75,10 @@ describe('a page the build cannot make safe stops it, and is named', () => {
       });
     });
   }
+
+  it('a link that borrows the page\'s scheme, on a nested page', () => {
+    assert.throws(() => body('terms/index.html', '<a href="//elsewhere.example/">x</a>'), /root link/);
+  });
 
   it('but the same words written as text are fine', () => {
     assert.doesNotThrow(() => body('wall.html', '<p>style="x", onclick="y" and href="/z" are attributes.</p>'));
