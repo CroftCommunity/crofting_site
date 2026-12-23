@@ -83,8 +83,9 @@ npm ci        # Node 22; refuses another version
 npm test      # the gate, and what CI runs
 ```
 
-`npm test` runs, in order: `checks/check_site.py`, lint, type checks, the unit tests, and the
-build. `python3 checks/check_site.py` also runs on its own (Python 3 standard library only). It
+`npm test` runs, in order: `checks/check_site.py`, lint, type checks, the unit tests, the build,
+and a real browser over every built page: accessibility, 320, 360 and 390 px screens, link sizes,
+the keyboard, the content policy, and the same pages from a preview's address. `python3 checks/check_site.py` also runs on its own (Python 3 standard library only). It
 verifies the source pages: no `<script>` on any page, `CNAME` is exactly `croft.ing`, every page
 is listed in `site.json`, every internal link and asset leads to something that is published,
 external URLs stay on a small allowlist, and the pillar pages' tier labels and

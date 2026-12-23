@@ -13,14 +13,21 @@
     "typecheck": "tsc --noEmit",
     "unit": "node --test 'tests/unit/*.test.mjs'",
     "build": "node build.mjs",
-    "test": "npm run check && npm run lint && npm run typecheck && npm run unit && npm run build"
+    "e2e": "playwright test",
+    "test": "npm run check && npm run lint && npm run typecheck && npm run unit && npm run build && npm run e2e",
+    "serve": "node node_modules/croft-pwa/tools/serve.mjs dist 4273"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.1",
     "@types/node": "^22.20.8",
     "croft-pwa": "github:CroftCommunity/croft-pwa#1edb8e8",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "playwright-core": "1.61.1"
   }
 }
