@@ -1,8 +1,7 @@
 # The gate on every pull request and every change to main, then the publish, on main only and only
 # if the gate passed. Shape and reasons: croft-pwa docs/CI.md.
 #
-# The publish goes to the gh-pages branch. Until the Pages source is switched to it (phase 5 of
-# plans/2026-12-23-plan-site-build.md), croft.ing is still served from main as it is.
+# The publish goes to the gh-pages branch, which is what GitHub Pages serves at croft.ing.
 name: ci
 
 on:

@@ -1,6 +1,7 @@
 # croft.ing gets a build, checks that block publishing, and previews
 
-**Status:** Phases 0 to 4 are done (2026-12-23). Next is phase 5, the switch, which waits for the owner.
+**Status:** Phases 0 to 5 are done (2026-12-23): croft.ing serves the built site. What is left is
+phase 6's notes in other repos.
 
 Parent: discovery `alpha/plans/2026-12-22-plan-croft-pwa-standards-three-sites.md`, milestone S1.
 Next after it: usage counts for this site (M10 of the usage roadmap; R25 to R27).
@@ -268,3 +269,10 @@ found the approach sound; twenty findings, several of them the same.
   outside dot-folders: also `/build.mjs`, `/build/`, `/tests/`, `/plans/`, `/site.json`, `/package.json`,
   `/package-lock.json` and the config files, 27 addresses in all. No page links to any of them, and all
   stop working at the switch.
+- **2026-12-23, the switch** (D-6). Pages went from `main` to `gh-pages`, folder `/`, at 17:10Z with the
+  owner's yes. The domain, Enforce HTTPS and the certificate stayed as they were. GitHub added
+  `gh-pages` to the branches allowed to deploy by itself, which settles V15. It did not start a Pages
+  build by itself within 15 seconds; one was requested through the API (`POST …/pages/builds`) and
+  was live about a minute after the switch. Checked live: 14 page addresses with the policy and the
+  expected commit, 8 files byte for byte, 4 redirects, 10 internal links, 9 pages in a browser with no
+  error and no outside request, and 404 for every retired address.

@@ -24,11 +24,28 @@ and `github.com/CroftCommunity/*`. Nothing is loaded from a third party.
 ## Preview
 
 ```
-python3 -m http.server
+npm ci
+npm run build
+npm run serve
 ```
 
-then open <http://localhost:8000>. Or just open `index.html` directly in a
-browser.
+then open <http://localhost:4273>: the site as it is published. To read a page's source as it
+stands, open `index.html` directly in a browser.
+
+Every open pull request also gets a copy of the built site at
+`https://croft.ing/pr-preview/pr-<number>/`. It is removed when the pull request closes.
+
+## Publishing
+
+Merging to `main` publishes, if the checks pass. `.github/workflows/ci.yml` runs `npm test`, and
+only then builds the site and puts it on the `gh-pages` branch, which GitHub Pages serves. If a
+check fails, croft.ing stays as it was. Nobody edits `gh-pages` by hand.
+
+- **Which commit is live:** `curl -s https://croft.ing/ | grep 'name="build"'`. GitHub keeps a copy
+  of each page for up to ten minutes.
+- **To undo a change:** revert it on `main`; the revert publishes like any other change.
+- **If the publishing itself is broken:** in the repository's Pages settings, set the source to
+  `main`, folder `/`. The source pages are a complete site.
 
 ## The depth-tier convention
 

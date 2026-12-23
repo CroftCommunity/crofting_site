@@ -5,6 +5,8 @@
 **Scope:** the croft.ing landing page — quiet, personal, no profit motive.
 **Not this repo:** the product (croft), the standards site (croft-pwa), the directory (connect).
 **Before a push:** `npm test`, the one gate command. A new page or file goes in `site.json`.
+**What is live:** the `gh-pages` branch, which only CI writes, after the checks pass on `main`
+(README § Publishing).
 Card + altitudes: `CroftC/.claude/ARCHITECTURE.md`. `terms/` holds the static terms
 pages served under croft.ing. Concurrent-session norms:
 `CroftC/.claude/COORDINATION.md` (multi-turn work in a worktree —
