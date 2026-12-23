@@ -1,6 +1,7 @@
 # croft.ing counts how it is used
 
-**Status:** DRAFT 2026-12-23. Not reviewed. Nothing is built. The words wait for the owner.
+**Status:** DRAFT 2026-12-23. Two reviews are running. Nothing is built. The owner approved the
+words on 2026-12-23.
 
 Parent: discovery `alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md` (M10; R23 to R27).
 Contract: croft-pwa `docs/TALLY-CONTRACT.md`, version 3. Worked example: fun
@@ -78,9 +79,9 @@ A click out is a followed link whose host is `arecipe.app` or `bluebird.croft.in
 normal or a middle click. `arecipe.croft.ing`, the essay, is not the app and is not counted. The two
 guides are croft.ing pages, not the apps.
 
-### Words for the owner
+### Words, approved by the owner 2026-12-23
 
-Nothing below ships without a yes. The line under every page, today and proposed:
+They go live with counting, not before. The line under every page, before and after:
 
 > AGPL-3.0. No cookies, no scripts, no tracking.
 
@@ -142,7 +143,6 @@ receiver's address in `ci.yml`, on the publish job's build step only.
 turning sharing off survives a reload and stops the next request; a preview build logs and its
 policy names no other host; the address appears once in the workflows; no page keeps the old
 promise.
-**Owner step:** the words above, and a capture of the page beside the site.
 **Done when:** the gate is green and one merge ships phases 2 to 4.
 **Depends on:** 1 converged.
 
@@ -164,8 +164,7 @@ sharing off: no request. croft.ing appears on `tally.croft.ing/overview/`. Then 
 
 ## Open Questions
 
-1. The words above (owner).
-2. The final dry run and converge on the host (owner), when phase 1 is ready.
+1. The dry run and converge on the host (owner), when phase 1 is ready.
 
 ## Review Log
 
