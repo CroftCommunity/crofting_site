@@ -1,6 +1,6 @@
 # croft.ing gets a build, checks that block publishing, and previews
 
-**Status:** READY 2026-12-23, after two independent reviews. Nothing is built.
+**Status:** Phases 0 to 4 are done (2026-12-23). Next is phase 5, the switch, which waits for the owner.
 
 Parent: discovery `alpha/plans/2026-12-22-plan-croft-pwa-standards-three-sites.md`, milestone S1.
 Next after it: usage counts for this site (M10 of the usage roadmap; R25 to R27).
@@ -133,7 +133,7 @@ Read or measured at `b4db332`, 2026-12-23.
   pull request in croft-pwa, with a test that the packed file list is exactly what is meant.
   Consumers that pin older commits are unaffected.
 - [x] **P2: croft-pwa's publish jobs wait their turn instead of being cancelled** (`queue: max`, V13).
-- [ ] **D1: Does the pinned package install in this repo's CI**, and does `security / deps` stay
+- [x] **D1: Does the pinned package install in this repo's CI**, and does `security / deps` stay
   green? Probe: phase 1's pull request, which brings the first workflow that runs `npm ci`. If it
   does not: stop, fix it in croft-pwa.
 
@@ -194,7 +194,7 @@ linked as `https://croft.ing/pr-preview/pr-N/`, and the links open only after ph
 ### Phase 5: The switch
 1. Compare `gh-pages` with the live site: same visible text on all nine pages.
 2. **Owner step.** The request shows the built site (served locally), names the addresses that stop
-   working (`/CLAUDE.html`, the three `RUN-…-SUMMARY.html`, `/README.md`, `/checks/check_site.py`), and says how
+   working (every tracked file the site does not list, D-5), and says how
    to go back. Then Pages is pointed at `gh-pages`, folder `/`.
 3. Before and after, record the domain, the HTTPS setting and the list of branches allowed to
    deploy. If `gh-pages` is refused, that list is the first place to look (V15).
@@ -258,3 +258,13 @@ found the approach sound; twenty findings, several of them the same.
 - **2026-12-23, `node --test` instead of vitest** (D-2). Two small build files do not need another test
   runner. Counting, which brings TypeScript, may.
 - **2026-12-23, `check_site.py` crashed on a missing page** instead of naming it (D-3). Fixed in phase 1.
+- **2026-12-23, a red gate stops the publish** (D-4). On a throwaway branch with the grey text back at
+  its old colour, and the publish job allowed to run there, 9 browser checks failed, the publish job
+  was skipped and `gh-pages` stayed at `b900099` (run 51389529503). The same branch as a draft pull
+  request (#8, closed) failed its gate; its preview appeared on `gh-pages` and left when it closed.
+  The first publish filled `gh-pages`. A manual run with nothing new made no commit ("no changes to
+  publish"). All nine published pages, at 390 and 1280 px, are pixel-identical to the live site.
+- **2026-12-23, more working files are public than first listed** (D-5). Pages serves every tracked file
+  outside dot-folders: also `/build.mjs`, `/build/`, `/tests/`, `/plans/`, `/site.json`, `/package.json`,
+  `/package-lock.json` and the config files, 27 addresses in all. No page links to any of them, and all
+  stop working at the switch.
