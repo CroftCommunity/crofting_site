@@ -85,6 +85,8 @@ test('the Usage data page shows it all, and remembers that sharing was turned of
 
 test('how long pages took is counted, in ranges', async ({ page }) => {
   await page.goto('./');
+  // The browser reports both a moment after the page has loaded; leaving sooner loses them.
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('tally:croft-ing:no-receiver:counts') ?? '')).toMatch(/time_load__.*time_fcp__|time_fcp__.*time_load__/s);
   await page.goto('./usage/');
   for (const name of ['time_load__', 'time_fcp__']) await expect(page.locator(`[data-tally*=":${name}"]`).first()).toBeVisible();
 });
