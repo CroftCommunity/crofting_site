@@ -98,9 +98,14 @@ They go live with counting, not before. The line under every page, before and af
 and the page says so. The Usage data page opens with:
 
 > This site counts how it is used: which pages are opened, which way people go from the home
-> page, when someone goes on to arecipe or Bluebird, and roughly how long pages take to appear. A
-> count is a name and a number. It never says who visited. Everything counted is on this page,
-> along with exactly what the next report carries. Sharing is on unless you turn it off here.
+> page, when someone goes on to arecipe or Bluebird, roughly how long pages take to appear, and,
+> once a day, roughly where in the world and on what kind of browser and device. A count is a name
+> and a number. It never says who visited. Everything counted is on this page, along with exactly
+> what the next report carries. Sharing is on unless your browser asks sites not to share your
+> data, or you turn it off here.
+
+The once-a-day words and the words about the browser are corrections the reviews asked for; the
+owner approved them on 2026-12-23, for fun and forage as well.
 
 The two approved sentences about the receiver and the once-a-day counts come from the package.
 

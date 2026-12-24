@@ -27,6 +27,19 @@ describe('the promise', () => {
   });
 });
 
+describe('the Usage data page\'s introduction', () => {
+  const words = read('usage/index.html').replace(/\s+/g, ' ');
+
+  it('names the once-a-day counts, which are nearly half of what is counted', () => {
+    assert.ok(words.includes('and, once a day, roughly where in the world and on what kind of browser and device.'));
+  });
+
+  it('says a browser can start sharing off, and not only the reader', () => {
+    assert.ok(words.includes('Sharing is on unless your browser asks sites not to share your data, or you turn it off here.'));
+    assert.ok(!words.includes('Sharing is on unless you turn it off here'));
+  });
+});
+
 describe('the workflows', () => {
   const files = readdirSync(join(root, '.github', 'workflows'));
   const ADDRESS = 'TALLY_ENDPOINT: https://tally.croft.ing/v1/report';

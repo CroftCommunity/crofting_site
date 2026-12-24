@@ -12,7 +12,7 @@ Started 2026-12-23, the day the site began to be published by a build; everythin
 - 2026-12-23 **counting:** the site counts how its pages are used, and sends the counts to
   `tally.croft.ing`. Every page's last line says so and links to the new Usage data page, which
   shows everything counted, exactly what is sent, and the button that turns it off. Sharing is on
-  by default. The old line, "No cookies, no scripts, no tracking", is gone; there are still no
+  unless your browser asks sites not to share your data. The old line, "No cookies, no scripts, no tracking", is gone; there are still no
   cookies. (plan usage-counts)
 - 2026-12-23 **home:** "What's growing" in the menu moves down the page without loading it again.
 - 2026-12-23 **every page:** just after an update, a page your browser or GitHub still holds from
