@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["build.mjs", "build", "tests", "*.config.js", "*.config.mjs"]
+  "include": ["build.mjs", "build", "counting", "tools", "tests", "*.config.js", "*.config.mjs"]
 }

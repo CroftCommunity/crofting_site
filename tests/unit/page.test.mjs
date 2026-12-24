@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { renderPage } from '../../build/page.mjs';
 
-const added = { policy: "default-src 'none'", stylesheet: 'styles.abc123.css', integrity: 'sha384-xyz', commit: '1a2b3c4' };
+const added = { policy: "default-src 'none'", stylesheet: 'styles.abc123.css', integrity: 'sha384-xyz', commit: '1a2b3c4',
+  counter: 'page_terms', script: { file: 'count.def456.js', integrity: 'sha384-abc' } };
 /** @param {string} body @param {string} [head] */
 const source = (body, head = '<link rel="stylesheet" href="/styles.css">') =>
   `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>T</title>\n  ${head}\n</head>\n<body>${body}</body>\n</html>\n`;
@@ -36,6 +37,12 @@ describe('the head', () => {
     assert.ok(policy > html.indexOf('<meta charset="utf-8">'));
     assert.ok(policy < html.indexOf('<title>'));
     assert.ok(policy < html.indexOf('<link'));
+  });
+
+  it('names the page\'s counter, and loads the one script by its fingerprint', () => {
+    assert.ok(html.includes('<meta name="counted-as" content="page_terms">'));
+    assert.ok(html.includes('<script type="module" src="../count.def456.js" integrity="sha384-abc" crossorigin="anonymous"></script>'));
+    assert.equal(html.split('<script').length, 2);
   });
 
   it('names the commit the page was built from', () => {

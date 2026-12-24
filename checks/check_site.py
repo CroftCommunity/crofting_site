@@ -47,7 +47,8 @@ def read(path):
 
 
 # Written by tools, not by us: installed packages, the build, browser reports.
-NOT_SOURCE = {".git", "node_modules", "dist", "playwright-report", "test-results"}
+NOT_SOURCE = {".git", "node_modules", "dist", "dist-sending",
+              "playwright-report", "test-results"}
 
 
 def html_files():
@@ -122,7 +123,7 @@ def check_no_scripts(files):
     for path in files:
         if re.search(r"<script\b", read(path), re.IGNORECASE):
             fail("script tag found in %s" % relpath(path))
-    check("no <script> tags in any HTML file", not any(
+    check("no <script> tags in any source page", not any(
         re.search(r"<script\b", read(p), re.IGNORECASE) for p in files))
 
 

@@ -8,12 +8,14 @@
     "arecipe/index.html",
     "skylite/index.html",
     "terms/index.html",
-    "terms/ens/index.html"
+    "terms/ens/index.html",
+    "usage/index.html"
   ],
   "stylesheet": "styles.css",
   "files": [
     "CNAME",
     "LICENSE",
+    "tally-registry.json",
     "assets/favicon.svg",
     "assets/fonts/OFL-Inter.txt",
     "assets/fonts/OFL-Lora.txt",

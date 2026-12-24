@@ -1,6 +1,6 @@
 // What the build changes in a page. The source pages are complete, plain files that also work
-// unbuilt; this adds what a browser needs to hold them to their word, and makes their links work
-// from any address, including a preview's.
+// unbuilt; this adds what a browser needs to hold them to their word, the one script that counts,
+// and makes their links work from any address, including a preview's.
 
 /**
  * @typedef {object} Added
@@ -9,13 +9,16 @@
  * @property {string} stylesheet  the published stylesheet's file name
  * @property {string} integrity   its fingerprint
  * @property {string} commit      the commit this build is made from
+ * @property {string} counter     the name this page is counted under
+ * @property {{ file: string, integrity: string }} script  the counting script and its fingerprint
  */
 
 const TAG = /<[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const CHARSET = '<meta charset="utf-8">';
 const SOURCE_STYLESHEET = /^(?:\.\.\/)*styles\.css$/;
 
-/** What no page may contain, because the policy would refuse it or a preview would break on it. */
+/** What no source page may contain: the policy would refuse it, a preview would break on it, or it
+ * is a script other than the one the build adds. */
 const REFUSED = /** @type {const} */ ([
   [/^<script\b/i, 'a script'],
   [/^<style\b|\sstyle\s*=/i, 'an inline style'],
@@ -30,7 +33,7 @@ const REFUSED = /** @type {const} */ ([
  * @param {Added} added
  * @returns {string}
  */
-export function renderPage(source, { path, policy, stylesheet, integrity, commit }) {
+export function renderPage(source, { path, policy, stylesheet, integrity, commit, counter, script }) {
   const toRoot = '../'.repeat(path.split('/').length - 1);
 
   // `/` alone becomes `./` on a top-level page: an empty link would mean "this page".
@@ -53,9 +56,14 @@ export function renderPage(source, { path, policy, stylesheet, integrity, commit
   if (!relative.includes(CHARSET)) throw new Error(`build: ${path} has no ${CHARSET}, which the policy follows`);
 
   return relative
-    .replace(sheet, `<link rel="stylesheet" href="${toRoot}${stylesheet}" integrity="${integrity}" crossorigin="anonymous">`)
+    .replace(
+      sheet,
+      `<link rel="stylesheet" href="${toRoot}${stylesheet}" integrity="${integrity}" crossorigin="anonymous">\n` +
+        // A module waits for the page, so it never holds up what the reader sees.
+        `  <script type="module" src="${toRoot}${script.file}" integrity="${script.integrity}" crossorigin="anonymous"></script>`,
+    )
     .replace(
       CHARSET,
-      `${CHARSET}\n  <meta http-equiv="Content-Security-Policy" content="${policy}">\n  <meta name="build" content="${commit}">`,
+      `${CHARSET}\n  <meta http-equiv="Content-Security-Policy" content="${policy}">\n  <meta name="build" content="${commit}">\n  <meta name="counted-as" content="${counter}">`,
     );
 }
