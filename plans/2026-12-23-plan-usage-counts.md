@@ -1,7 +1,8 @@
 # croft.ing counts how it is used
 
-**Status:** DRAFT 2026-12-23. READY after two independent reviews (§ Review Log). Being built. The owner
-approved the words on 2026-12-23; two small corrections to them wait for the owner.
+**Status:** DONE 2026-12-23. Live since #10 (`f0dab0b`); the receiver was converged first. One supervised
+visit: two reports, both 200, 15 names, none dropped. Visits with sharing off: no request. The owner
+approved the words, and both corrections to them, the same day.
 
 Parent: discovery `alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md` (M10; R23 to R27).
 Contract: croft-pwa `docs/TALLY-CONTRACT.md`, version 3. Worked example: fun
@@ -194,9 +195,9 @@ itself does harm, because that also takes away the page with the off switch.
 
 ## Open Questions
 
-1. Two corrections to the approved introduction (owner): sharing starts off where the browser asks
-   for privacy, and the once-a-day counts are not mentioned.
-2. The dry run and converge on the host (owner), when phase 1 has landed.
+None. Both are answered (owner, 2026-12-23): the two corrections to the introduction are made, on fun
+and forage as well, and the converge is done (croft-stack
+`sessions/2026-12-23-tally-croft-ing-registry.md`).
 
 ## Review Log
 
